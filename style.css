@@ -1,0 +1,152 @@
+:root {
+    --color-fondo-negro: #000000;
+    --color-rojo-neon: #ff073a;
+    --color-texto-base: #f0f0f0;
+    --brillo-rojo: 0 0 8px var(--color-rojo-neon);
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #1a1a1a; /* Gris oscuro para romper un poco el negro absoluto */
+    color: var(--color-texto-base);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    width: 100%;
+    background-color: var(--color-rojo-neon);
+    color: var(--color-fondo-negro);
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    box-shadow: 0 0 20px rgba(255, 7, 58, 0.6); /* Brillo neón */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    display: inline-block;
+    vertical-align: middle;
+}
+
+header .icon {
+    font-size: 2em;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+main {
+    width: 90%;
+    max-width: 600px;
+}
+
+/* --- ESTILOS DE INPUT Y BOTÓN --- */
+
+.input-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#inputTarea {
+    flex-grow: 1;
+    padding: 10px;
+    border: 2px solid var(--color-rojo-neon);
+    background-color: var(--color-fondo-negro);
+    color: var(--color-texto-base);
+    border-radius: 5px;
+    box-shadow: var(--brillo-rojo);
+    transition: all 0.3s;
+}
+
+#inputTarea::placeholder {
+    color: #555;
+}
+
+#agregarBtn {
+    padding: 10px 20px;
+    background-color: var(--color-rojo-neon);
+    color: var(--color-fondo-negro);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: var(--brillo-rojo);
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+#agregarBtn:hover {
+    background-color: #ff3d61; /* Un rojo más claro al pasar el ratón */
+    box-shadow: 0 0 15px rgba(255, 7, 58, 0.8);
+}
+
+/* --- ESTILOS DE LA LISTA DE TAREAS --- */
+
+#listaDeTareas {
+    list-style: none;
+    padding: 0;
+}
+
+.tarea-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #0a0a0a; /* Negro para el fondo del item */
+    border-left: 5px solid var(--color-rojo-neon);
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tarea-item:hover {
+    background-color: #111;
+}
+
+/* Estilo para Tarea Completada (classList.toggle) */
+.completada {
+    text-decoration: line-through;
+    color: #555; /* Texto gris para completado */
+    border-left-color: #333; /* Borde más sutil */
+    box-shadow: none; /* Quitamos el brillo neón */
+}
+
+/* Botón de Eliminar (X) */
+.eliminar-btn {
+    background-color: var(--color-rojo-neon);
+    color: var(--color-fondo-negro);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; /* Circular */
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 15px;
+    box-shadow: 0 0 5px var(--color-rojo-neon);
+    transition: all 0.2s;
+}
+
+.eliminar-btn:hover {
+    background-color: #ff3d61;
+    transform: scale(1.1);
+}
+
+/* Estilo del pie de página */
+footer {
+    margin-top: auto; /* Empuja el footer al final de la página */
+    padding: 20px 0;
+    width: 100%;
+    text-align: center;
+    color: #444;
+    font-size: 0.8em;
+}
